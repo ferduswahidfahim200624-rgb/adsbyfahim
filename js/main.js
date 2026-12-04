@@ -1479,8 +1479,14 @@
       var takeawaysHtml = (post.takeaways || []).map(function (t) {
         return "<li>" + t + "</li>";
       }).join("");
+      var coverHtml = post.coverImage
+        ? '<a href="/insights/' + post.slug + '" style="display:block;margin:-8px -8px 16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#070F1F;">' +
+            '<img src="' + post.coverImage + '" alt="' + (post.coverAlt || post.title || "").replace(/"/g, "&quot;") + '" width="1200" height="630" loading="lazy" style="width:100%;height:auto;display:block;">' +
+          '</a>'
+        : "";
       return (
         '<article class="post-card">' +
+          coverHtml +
           '<div class="post-meta">' +
             '<span class="post-tag">' + (post.category || "Google Ads & Tracking") + '</span>' +
             '<span>' + (post.readTime || "5 Min Read") + ' · ' + (post.publishedAt || "2026") + '</span>' +
@@ -1502,9 +1508,13 @@
         var slug = btn.getAttribute("data-slug");
         var found = allPosts.find(function (p) { return p.slug === slug; });
         if (found && modal && modalBody) {
+          var modalCover = found.coverImage
+            ? '<figure style="margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#070F1F;"><img src="' + found.coverImage + '" alt="' + (found.coverAlt || found.title || "").replace(/"/g, "&quot;") + '" width="1200" height="630" style="width:100%;height:auto;display:block;"></figure>'
+            : "";
           modalBody.innerHTML =
             '<div class="post-meta"><span class="post-tag">' + (found.category || "") + '</span><span>' + (found.readTime || "") + ' · Published ' + (found.publishedAt || "") + ' by Ferdous Wahid Fahim</span></div>' +
             '<h2 style="font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:14px;">' + found.title + '</h2>' +
+            modalCover +
             '<div class="am-content">' + (found.content || "<p>" + found.excerpt + "</p>") + '</div>' +
             '<div style="margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
               '<b>Want me to implement this in your account?</b>' +
@@ -1558,3 +1568,154 @@ document.addEventListener("keydown", function (e) {
     window.location.href = "admin.html";
   }
 });
+
+/* Search Moment preview: rotate local-service ad examples and allow manual selection. */
+(function () {
+  "use strict";
+  var section = document.getElementById("search-moment");
+  if (!section) return;
+
+  var examples = {
+    law: {
+      query: "law firm near me",
+      business: "Local law firm · Example",
+      favicon: "L",
+      title: "Family Law Attorneys | Free Consultation",
+      description: "Talk with a local legal team about your next steps. Private consultations with clear guidance.",
+      linkOne: "Family law services",
+      linkTwo: "Book a consultation",
+      organicUrl: "Organic result · Example listing",
+      organicTitle: "Local family law support and consultations",
+      organicDescription: "Learn about family law services and speak with a local legal professional."
+    },
+    home: {
+      query: "home services near me",
+      business: "Local home service · Example",
+      favicon: "H",
+      title: "Trusted Home Services | Request a Quote",
+      description: "Find help for your home from a local service team. Check availability and request an estimate today.",
+      linkOne: "Services offered",
+      linkTwo: "Request an estimate",
+      organicUrl: "Organic result · Example listing",
+      organicTitle: "Home repair and maintenance in your area",
+      organicDescription: "Explore local home services and find the right help for your project."
+    },
+    cleaning: {
+      query: "cleaning business near me",
+      business: "Local cleaning company · Example",
+      favicon: "C",
+      title: "House Cleaning Services | Get a Free Quote",
+      description: "Book a home cleaning that fits your schedule. Local cleaners, clear service options and easy booking.",
+      linkOne: "Cleaning options",
+      linkTwo: "Get a free quote",
+      organicUrl: "Organic result · Example listing",
+      organicTitle: "House cleaners serving your neighborhood",
+      organicDescription: "Compare cleaning services, available appointments and options for your home."
+    }
+  };
+
+  var query = document.getElementById("searchPreviewQuery");
+  var business = document.getElementById("searchPreviewBusiness");
+  var favicon = section.querySelector(".search-preview-favicon");
+  var title = document.getElementById("searchPreviewTitle");
+  var description = document.getElementById("searchPreviewDescription");
+  var linkOne = document.getElementById("searchPreviewLinkOne");
+  var linkTwo = document.getElementById("searchPreviewLinkTwo");
+  var organicUrl = document.getElementById("searchPreviewOrganicUrl");
+  var organicTitle = document.getElementById("searchPreviewOrganicTitle");
+  var organicDescription = document.getElementById("searchPreviewOrganicDescription");
+  var buttons = section.querySelectorAll("[data-search-example]");
+  var rotationButton = document.getElementById("searchMomentRotation");
+  var keys = Array.prototype.map.call(buttons, function (button) { return button.getAttribute("data-search-example"); });
+  var activeIndex = Math.max(0, keys.indexOf("law"));
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rotationEnabled = !reducedMotion;
+  var hovering = false;
+  var focused = false;
+  var inView = false;
+  var timer = null;
+
+  function render(key) {
+    var example = examples[key];
+    if (!example) return;
+    activeIndex = keys.indexOf(key);
+
+    buttons.forEach(function (button) {
+      var active = button.getAttribute("data-search-example") === key;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    query.textContent = example.query;
+    business.textContent = example.business;
+    favicon.textContent = example.favicon;
+    title.textContent = example.title;
+    description.textContent = example.description;
+    linkOne.textContent = example.linkOne;
+    linkTwo.textContent = example.linkTwo;
+    organicUrl.textContent = example.organicUrl;
+    organicTitle.textContent = example.organicTitle;
+    organicDescription.textContent = example.organicDescription;
+  }
+
+  function updateRotationButton() {
+    if (!rotationButton) return;
+    rotationButton.textContent = rotationEnabled ? "Pause rotation" : "Play rotation";
+    rotationButton.classList.toggle("is-paused", !rotationEnabled);
+    rotationButton.setAttribute("aria-label", rotationEnabled ? "Pause automatic search examples" : "Play automatic search examples");
+  }
+
+  function stopRotation() {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  }
+
+  function syncRotation() {
+    stopRotation();
+    if (!rotationEnabled || hovering || focused || !inView || document.hidden) return;
+    timer = window.setInterval(function () {
+      activeIndex = (activeIndex + 1) % keys.length;
+      render(keys[activeIndex]);
+    }, 4800);
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      render(button.getAttribute("data-search-example"));
+      syncRotation();
+    });
+  });
+
+  if (rotationButton) {
+    rotationButton.addEventListener("click", function () {
+      rotationEnabled = !rotationEnabled;
+      updateRotationButton();
+      syncRotation();
+    });
+  }
+
+  section.addEventListener("mouseenter", function () { hovering = true; syncRotation(); });
+  section.addEventListener("mouseleave", function () { hovering = false; syncRotation(); });
+  section.addEventListener("focusin", function () { focused = true; syncRotation(); });
+  section.addEventListener("focusout", function (event) {
+    if (!section.contains(event.relatedTarget)) {
+      focused = false;
+      syncRotation();
+    }
+  });
+  document.addEventListener("visibilitychange", syncRotation);
+
+  if ("IntersectionObserver" in window) {
+    var visibilityObserver = new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      syncRotation();
+    }, { threshold: 0.2 });
+    visibilityObserver.observe(section);
+  } else {
+    inView = true;
+  }
+
+  updateRotationButton();
+  render(keys[activeIndex]);
+  syncRotation();
+})();
