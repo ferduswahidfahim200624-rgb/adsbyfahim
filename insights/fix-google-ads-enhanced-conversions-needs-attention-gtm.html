@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Ads Enhanced Conversions &#x27;Needs Attention&#x27; Fix</title>
+<meta name="description" content="Seeing &#x27;Needs attention&#x27; or &#x27;Setup incomplete&#x27; in your Google Ads Enhanced Conversions diagnostics? Follow this 6-step GTM troubleshooting.">
+<meta name="author" content="Ferdous Wahid Fahim">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://adsbyfahim.pages.dev/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://adsbyfahim.pages.dev/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm">
+<meta property="og:title" content="Google Ads Enhanced Conversions &#x27;Needs Attention&#x27; Fix in GTM (6 Steps)">
+<meta property="og:description" content="Seeing &#x27;Needs attention&#x27; or &#x27;Setup incomplete&#x27; in your Google Ads Enhanced Conversions diagnostics? Follow this 6-step GTM troubleshooting.">
+<meta property="og:image" content="https://adsbyfahim.pages.dev/assets/blog-enhanced-conversions-fix-diagram.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Ads Enhanced Conversions &#x27;Needs Attention&#x27; Fix in GTM (6 Steps)">
+<meta name="twitter:description" content="Seeing &#x27;Needs attention&#x27; or &#x27;Setup incomplete&#x27; in your Google Ads Enhanced Conversions diagnostics? Follow this 6-step GTM troubleshooting.">
+<meta name="twitter:image" content="https://adsbyfahim.pages.dev/assets/blog-enhanced-conversions-fix-diagram.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Google Ads Enhanced Conversions 'Needs Attention' Fix in GTM (6 Steps)",
+      "description": "Seeing 'Needs attention' or 'Setup incomplete' in your Google Ads Enhanced Conversions diagnostics? Follow this 6-step GTM troubleshooting.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "url": "https://adsbyfahim.pages.dev/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm",
+      "mainEntityOfPage": "https://adsbyfahim.pages.dev/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://adsbyfahim.pages.dev/assets/blog-enhanced-conversions-fix-diagram.webp",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://adsbyfahim.pages.dev/#person",
+        "name": "Ferdous Wahid Fahim",
+        "url": "https://adsbyfahim.pages.dev/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ads by Fahim",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://adsbyfahim.pages.dev/assets/favicon.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://adsbyfahim.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://adsbyfahim.pages.dev/insights"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Google Ads Enhanced Conversions 'Needs Attention' Fix in GTM (6 Steps)",
+          "item": "https://adsbyfahim.pages.dev/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Google Ads say Enhanced Conversions 'Needs attention' or 'Setup incomplete'?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This diagnostic warning appears when Google receives conversion hits without valid user-provided data (empty or malformed email/phone variables), when the Google Ads Conversion Linker tag is missing, when Consent Mode v2 blocks ad_user_data before the tag fires, or when automatic CSS-selector detection fails on dynamic forms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use Automatic Detection or Manual Code (DataLayer) for Enhanced Conversions in GTM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Always use Manual Configuration via a GTM User-Provided Data variable fed from the dataLayer. Automatic CSS-selector detection breaks whenever a form layout changes or a thank-you page redirects without keeping the email field in the DOM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take for Google Ads Enhanced Conversions diagnostics to turn green after fixing GTM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once you publish the fixed GTM container and verify the em/ph parameters in Tag Assistant, Google Ads diagnostics typically update within 48 to 72 hours after receiving live conversion traffic."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQW75H6M');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQW75H6M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<a class="skip" href="#mainContent">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <img src="/assets/favicon.svg" alt="Ads by Fahim Logo" class="brand-logo" width="36" height="36">
+      <span class="brand-text">Ads by <em>Fahim</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/#results">Case Studies</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/insights" class="is-active">Insights</a>
+      <a href="/about">About</a>
+      <a href="/#contact">Contact</a>
+      <div class="nav-mobile-cta">
+        <a href="/#contact" class="btn btn-primary btn-sm">Free Audit →</a>
+      </div>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="btn btn-primary btn-sm">Free Audit →</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+<section class="page-hero">
+  <div class="container" style="max-width:840px;">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/insights">Insights</a> <span>/</span> <span>Conversion Tracking</span></div>
+    <div class="role-badges" style="margin-bottom:14px;">
+      <span class="role-pill is-highlight">Conversion Tracking</span>
+      <span class="role-pill">7 Min Read</span>
+      <span class="role-pill">Published 2026-12-04</span>
+      <span class="role-pill">By Ferdous Wahid Fahim</span>
+    </div>
+    <h1>Google Ads Enhanced Conversions &#x27;Needs Attention&#x27; Fix in GTM (6 Steps)</h1>
+    <p>Seeing &#x27;Needs attention&#x27; or &#x27;Setup incomplete&#x27; in your Google Ads Enhanced Conversions diagnostics? Follow this 6-step GTM troubleshooting checklist to fix missing user data, Conversion Linker, and Consent Mode v2.</p>
+  </div>
+</section>
+
+<section class="results" style="padding-top:36px;">
+  <div class="container" style="max-width:840px;">
+    <article class="post-card niche-article">
+      <figure style="margin:0 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(11,18,33,.10);background:#081121;">
+        <img src="/assets/blog-enhanced-conversions-fix-diagram.webp" alt="4-Step Google Ads Enhanced Conversions Diagnostics Fix in GTM: Conversion Linker, User-Provided Data, Consent Mode v2, and Single Primary Source" width="1200" height="630" fetchpriority="high" style="width:100%;height:auto;display:block;">
+      </figure>
+      <h2>Key Takeaways</h2>
+      <ul class="post-takeaways" style="margin-bottom:28px;">
+          <li>Conversion Linker First: Fire the Google Ads Conversion Linker on Initialization – All Pages so GCLID persists.</li>
+          <li>Clean User-Provided Data: Pass trimmed, lowercase email and E.164 phone variables from dataLayer (never undefined).</li>
+          <li>Consent Mode v2 &amp; Single Primary Source: Resolve ad_user_data before conversion tags fire and demote duplicate GA4 imports.</li>
+      </ul>
+      <div class="am-content" style="font-size:1.05rem;line-height:1.75;">
+        <h2>Direct Answer: How to Fix Google Ads Enhanced Conversions 'Needs Attention' in GTM</h2><p>To fix a <b>'Needs attention'</b> or <b>'Setup incomplete'</b> Enhanced Conversions warning in Google Ads, verify that your <b>Conversion Linker tag</b> fires on All Pages, replace fragile CSS-selector scraping with a clean <b>GTM User-Provided Data variable</b> mapped from the <code>dataLayer</code> (trimmed lowercase email and E.164 phone number), ensure <b>Consent Mode v2</b> resolves <code>ad_user_data</code> before the conversion tag fires, and confirm the hashed <code>em</code> payload inside Google Tag Assistant.</p><h2>Why Broken Enhanced Conversions Quietly Inflate Your CPA</h2><p>Across <b>20+ server-side and GTM container rebuilds</b> for US, UK, Canadian, and Australian advertisers—including <a href="/google-ads-home-services" style="color:var(--blue);font-weight:600;">home service contractors</a>, <a href="/google-ads-law-firms" style="color:var(--blue);font-weight:600;">law firms</a>, and Shopify stores—Enhanced Conversions warnings are one of the most ignored profit leaks. When Safari ITP or mobile browser redirects strip the <code>gclid</code> cookie, SHA-256 Enhanced Conversions is Google's fallback bridge to match real leads and purchases back to the ad click.</p><h2>Step 1: Verify the Google Ads Conversion Linker Tag</h2><p>Open your Web GTM container and confirm a <b>Google Ads Conversion Linker</b> tag is present and set to fire on <b>Initialization – All Pages</b>. If you run a multi-domain checkout (for example, your marketing site on <code>domain.com</code> and a booking widget on Calendly or a separate checkout subdomain), enable <i>Link across domains</i> inside the Linker tag.</p><h2>Step 2: Switch From Automatic CSS Detection to Manual DataLayer Mapping</h2><p>Google's automatic Enhanced Conversions mode tries to scrape email inputs straight off the DOM. The moment a visitor lands on a clean <code>/thank-you</code> URL, the form is gone—so Google receives an empty user-data object and flags <i>Low coverage</i>.</p><ul><li>Push <code>user_data.email</code> and <code>user_data.phone_number</code> into the <code>dataLayer</code> inside your form-submit or checkout event.</li><li>Create a GTM <b>User-Provided Data</b> variable set to <i>Manual configuration</i> and map your DataLayer variables directly.</li><li>Ensure phone numbers include the country code in <b>E.164 format</b> (e.g., <code>+15552345678</code>) and emails have no leading/trailing spaces.</li></ul><h2>Step 3: Check Consent Mode v2 Firing Order</h2><p>If your Consent Management Platform (CMP) sets <code>ad_user_data: 'denied'</code> by default and updates asynchronously after page load, a conversion tag firing too early will strip Enhanced Conversions parameters. Verify in Tag Assistant's <b>Consent</b> tab that <code>ad_user_data</code> is <code>granted</code> before the conversion event fires.</p><h2>Step 4: Eliminate GA4 vs. Google Ads Double-Counting</h2><p>While cleaning up diagnostics, open Google Ads &gt; <i>Goals &gt; Conversions &gt; Summary</i>. Keep your native Google Ads conversion tag (with Enhanced Conversions enabled) set to <b>Primary</b>, and switch any imported GA4 event for the same action to <b>Secondary (Observe Only)</b> (<a href="/insights/why-ga4-and-google-ads-conversion-numbers-never-match" style="color:var(--blue);font-weight:600;">full GA4 vs. Google Ads deduplication guide</a>).</p><h2>Step 5: Verify the Live Payload in Tag Assistant &amp; Network Tab</h2><p>Submit a real test lead or test order in <b>tagassistant.google.com</b>, click the outgoing Google Ads conversion hit, and inspect the request parameters. Look for the <code>em</code> (enhanced match) parameter starting with <code>tv.1~em.</code> followed by a SHA-256 hash—never an empty value or raw unhashed string.</p><h2>Step 6: Upgrade to First-Party Stape.io Server-Side GTM</h2><p>If ad-blockers or Safari ITP still cause 25–35% attribution gaps even after fixing Web GTM, route your Google Tag and Enhanced Conversions through a <a href="/stape-server-side-tracking" style="color:var(--blue);font-weight:600;">first-party Stape.io server-side GTM container</a> so signals deliver from your own subdomain.</p>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:32px 0;">
+      <h2>Frequently Asked Questions</h2>
+      <div style="margin-bottom:28px;">
+        <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;background:#F8FAFC;">
+          <summary style="font-weight:700;cursor:pointer;color:var(--navy);">Why does Google Ads say Enhanced Conversions &#x27;Needs attention&#x27; or &#x27;Setup incomplete&#x27;?</summary>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;">This diagnostic warning appears when Google receives conversion hits without valid user-provided data (empty or malformed email/phone variables), when the Google Ads Conversion Linker tag is missing, when Consent Mode v2 blocks ad_user_data before the tag fires, or when automatic CSS-selector detection fails on dynamic forms.</p>
+        </details>
+        <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;background:#F8FAFC;">
+          <summary style="font-weight:700;cursor:pointer;color:var(--navy);">Should I use Automatic Detection or Manual Code (DataLayer) for Enhanced Conversions in GTM?</summary>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;">Always use Manual Configuration via a GTM User-Provided Data variable fed from the dataLayer. Automatic CSS-selector detection breaks whenever a form layout changes or a thank-you page redirects without keeping the email field in the DOM.</p>
+        </details>
+        <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;background:#F8FAFC;">
+          <summary style="font-weight:700;cursor:pointer;color:var(--navy);">How long does it take for Google Ads Enhanced Conversions diagnostics to turn green after fixing GTM?</summary>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;">Once you publish the fixed GTM container and verify the em/ph parameters in Tag Assistant, Google Ads diagnostics typically update within 48 to 72 hours after receiving live conversion traffic.</p>
+        </details>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:32px 0;">
+      <h2>About the Author</h2>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:24px;"><b>Ferdous Wahid Fahim</b> is a Google Ads Search Certified Specialist (ID: 195327298) and Conversion Tracking Engineer (GA4, Google Tag Manager, Stape.io Server-Side Tracking, Meta CAPI, CallRail, GoHighLevel) who has supported 100+ clients and delivered 50+ projects across the US, UK, Canada, Australia, and New Zealand.</p>
+      <h2>Related Playbooks &amp; Resources</h2>
+      <ul style="line-height:2;padding-left:20px;margin-bottom:28px;">
+          <li><a href="/insights/stape-server-side-gtm-enhanced-conversions-checklist" style="color:var(--blue);font-weight:600;">Stape.io Server-Side GTM &amp; Enhanced Conversions Setup Checklist (2026) →</a></li>
+          <li><a href="/insights/how-law-firms-stop-wasting-google-ads-clicks-callrail-clio" style="color:var(--blue);font-weight:600;">How Law Firms Stop Wasting $100+ Google Ads Clicks with CallRail &amp; Clio →</a></li>
+          <li><a href="/insights/cut-local-business-google-ads-cpa-by-67-percent" style="color:var(--blue);font-weight:600;">How I Cut a Local Business Google Ads CPA by 67% ($83.88 → $27.87) →</a></li>
+          <li><a href="/insights/why-ga4-and-google-ads-conversion-numbers-never-match" style="color:var(--blue);font-weight:600;">Why Your GA4 &amp; Google Ads Numbers Never Match (And How to Fix Double-Counting) →</a></li>
+          <li><a href="/insights/server-side-tracking-stape-io-meta-capi-playbook" style="color:var(--blue);font-weight:600;">Server-Side Tracking with Stape.io &amp; Meta CAPI: The 2026 Playbook →</a></li>
+          <li><a href="/insights/7-day-high-intent-search-sprint-303-conversions" style="color:var(--blue);font-weight:600;">The 7-Day High-Intent Search Sprint: How We Hit 303 Conversions at 20.42% CVR →</a></li>
+        <li><a href="/google-ads-law-firms" style="color:var(--blue);font-weight:600;">Google Ads &amp; Case-Intake Tracking for Law Firms &amp; Attorneys →</a></li>
+        <li><a href="/google-ads-personal-injury-lawyers" style="color:var(--blue);font-weight:600;">Google Ads &amp; Signed-Case Tracking for Personal Injury Lawyers →</a></li>
+        <li><a href="/google-ads-immigration-family-lawyers" style="color:var(--blue);font-weight:600;">Google Ads for Family, Divorce &amp; Immigration Law Firms →</a></li>
+        <li><a href="/google-ads-home-services" style="color:var(--blue);font-weight:600;">Google Ads &amp; Call Tracking for Home Services (HVAC, Roofing &amp; Contractors) →</a></li>
+        <li><a href="/stape-server-side-tracking" style="color:var(--blue);font-weight:600;">Stape.io Server-Side Tracking, GA4, GTM &amp; Meta CAPI Setup Service →</a></li>
+        <li><a href="/services" style="color:var(--blue);font-weight:600;">Explore All Google Ads &amp; Conversion Tracking Packages →</a></li>
+        <li><a href="/portfolio" style="color:var(--blue);font-weight:600;">View Verified Google Ads &amp; Conversion Tracking Case Studies →</a></li>
+      </ul>
+      <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div>
+          <strong style="display:block;font-size:1.1rem;color:var(--navy);">Want me to implement this playbook in your account?</strong>
+          <span style="color:var(--muted);font-size:.92rem;">Book a free 30-minute Google Ads &amp; GA4/GTM diagnostic audit with Ferdous Wahid Fahim.</span>
+        </div>
+        <a href="/#contact" class="btn btn-primary">Book Free 30-Min Audit →</a>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="footer-exec">
+  <div class="container">
+    <div class="fe-grid">
+      <div class="fe-brand-card">
+        <a href="/" class="brand">
+          <img src="/assets/favicon.svg" alt="Ads by Fahim Logo" class="brand-logo" width="36" height="36">
+          <span class="brand-text">Ads by <em>Fahim</em></span>
+        </a>
+        <p>Google Ads Specialist, GA4/GTM &amp; Stape Server-Side Conversion Tracking Engineer helping high-ticket lead gen and eCommerce businesses cut wasted spend and scale profitably.</p>
+        <div class="fe-markets-head">
+          <span>Active Client Markets</span>
+          <span>5 REGIONS</span>
+        </div>
+        <div class="fe-markets">
+          <span><b>US</b> United States</span>
+          <span><b>UK</b> United Kingdom</span>
+          <span><b>CA</b> Canada</span>
+          <span><b>AU</b> Australia &amp; NZ</span>
+        </div>
+      </div>
+
+      <div class="fe-col">
+        <h3>Navigation</h3>
+        <a href="/">Home</a>
+        <a href="/services">Services &amp; Packages</a>
+        <a href="/portfolio">Verified Case Studies</a>
+        <a href="/insights">Insights &amp; Weekly Blog</a>
+        <a href="/about">About Me &amp; Experience</a>
+        <a href="/assets/Ferdous_Wahid_Fahim_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) ↗</a>
+      </div>
+
+      <div class="fe-col">
+        <h3>Core Expertise</h3>
+        <a href="/google-ads-law-firms">Google Ads for Law Firms</a>
+        <a href="/google-ads-personal-injury-lawyers">Personal Injury Lawyers PPC</a>
+        <a href="/google-ads-home-services">Home Services, HVAC &amp; Roofing</a>
+        <a href="/stape-server-side-tracking">Stape.io Server-Side &amp; CAPI</a>
+        <a href="/services#conversion-tracking">GA4, GTM &amp; CallRail Tracking</a>
+        <a href="/#calculator">Ad Spend Leak Calculator</a>
+      </div>
+
+      <div class="fe-audit-card">
+        <div class="fe-audit-top">
+          <strong>Free 30-Min Audit</strong>
+          <span>🟢 OPEN THIS WEEK</span>
+        </div>
+        <p>Get a live diagnostic walkthrough of your Google Ads search terms, CPA trends, and GTM/GA4 conversion signals.</p>
+        <a href="/#contact" class="fe-audit-btn">
+          <span>Claim Your Free Audit</span>
+          <span>→</span>
+        </a>
+        <div class="fe-contact-mini">
+          <span>WhatsApp: <a href="https://wa.me/8801521724734" target="_blank" rel="noopener">+880 1521-724734</a></span>
+          <span>Email: <a href="mailto:ferdouswahidfahim24@gmail.com">ferdouswahidfahim24@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fe-bottom">
+      <span>© <span id="year"></span> Ferdous Wahid Fahim — Google Ads Certified (ID: 195327298).</span>
+      <div class="fe-bottom-links">
+        <a href="/about#movex-note">Team Projects: MoveX Digital</a>
+        <a href="/llms.txt" target="_blank" rel="noopener">AI / LLM Ready</a>
+        <a href="/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801521724734?text=Hi%20Fahim%2C%20I'd%20like%20to%20discuss%20your%20Google%20Ads%20%26%20Tracking%20services" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1s.7-.8.9-1.1c.2-.3.4-.2.7-.1s1.7.8 2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+  <span>Quick Audit Chat</span>
+</a>
+<script src="/js/main.js"></script>
+</body>
+</html>

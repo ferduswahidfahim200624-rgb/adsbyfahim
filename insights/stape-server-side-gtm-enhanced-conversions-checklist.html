@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stape.io Server-Side GTM &amp; Enhanced Conversions Setup</title>
+<meta name="description" content="A practical, production-tested 10-point checklist for deploying Stape.io Server-Side GTM, Custom Loader, Cookie Keeper, Google Ads Enhanced.">
+<meta name="author" content="Ferdous Wahid Fahim">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://adsbyfahim.pages.dev/insights/stape-server-side-gtm-enhanced-conversions-checklist">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://adsbyfahim.pages.dev/insights/stape-server-side-gtm-enhanced-conversions-checklist">
+<meta property="og:title" content="Stape.io Server-Side GTM &amp; Enhanced Conversions Setup Checklist (2026)">
+<meta property="og:description" content="A practical, production-tested 10-point checklist for deploying Stape.io Server-Side GTM, Custom Loader, Cookie Keeper, Google Ads Enhanced.">
+<meta property="og:image" content="https://adsbyfahim.pages.dev/assets/blog-stape-sgtm-checklist-diagram.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stape.io Server-Side GTM &amp; Enhanced Conversions Setup Checklist (2026)">
+<meta name="twitter:description" content="A practical, production-tested 10-point checklist for deploying Stape.io Server-Side GTM, Custom Loader, Cookie Keeper, Google Ads Enhanced.">
+<meta name="twitter:image" content="https://adsbyfahim.pages.dev/assets/blog-stape-sgtm-checklist-diagram.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Stape.io Server-Side GTM & Enhanced Conversions Setup Checklist (2026)",
+      "description": "A practical, production-tested 10-point checklist for deploying Stape.io Server-Side GTM, Custom Loader, Cookie Keeper, Google Ads Enhanced.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "url": "https://adsbyfahim.pages.dev/insights/stape-server-side-gtm-enhanced-conversions-checklist",
+      "mainEntityOfPage": "https://adsbyfahim.pages.dev/insights/stape-server-side-gtm-enhanced-conversions-checklist",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://adsbyfahim.pages.dev/assets/blog-stape-sgtm-checklist-diagram.webp",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://adsbyfahim.pages.dev/#person",
+        "name": "Ferdous Wahid Fahim",
+        "url": "https://adsbyfahim.pages.dev/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ads by Fahim",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://adsbyfahim.pages.dev/assets/favicon.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://adsbyfahim.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://adsbyfahim.pages.dev/insights"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Stape.io Server-Side GTM & Enhanced Conversions Setup Checklist (2026)",
+          "item": "https://adsbyfahim.pages.dev/insights/stape-server-side-gtm-enhanced-conversions-checklist"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a custom subdomain for Stape.io server-side GTM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Using the default .stape.io URL is still treated as third-party by Safari ITP and ad-blockers. Mapping a first-party subdomain on your own domain (such as gtm.yourdomain.com) with Stape Custom Loader and Cookie Keeper is essential for extending cookie lifetime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I pause my Web GTM Google Ads conversion tag after moving to Stape Server GTM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if your Server GTM container fires the Google Ads Conversion Tracking tag from the incoming GA4 stream, you must pause the duplicate Web Google Ads conversion tag (or enforce matching transaction_id / event_id deduplication) so conversions are never double-counted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a complete Stape.io server-side GTM setup take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A full production build—including DNS subdomain provisioning, Web + Server GTM containers, Google Ads Enhanced Conversions, Meta CAPI deduplication, and live QA—typically takes 3 to 5 business days."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQW75H6M');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQW75H6M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<a class="skip" href="#mainContent">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <img src="/assets/favicon.svg" alt="Ads by Fahim Logo" class="brand-logo" width="36" height="36">
+      <span class="brand-text">Ads by <em>Fahim</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/#results">Case Studies</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/insights" class="is-active">Insights</a>
+      <a href="/about">About</a>
+      <a href="/#contact">Contact</a>
+      <div class="nav-mobile-cta">
+        <a href="/#contact" class="btn btn-primary btn-sm">Free Audit →</a>
+      </div>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="btn btn-primary btn-sm">Free Audit →</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+<section class="page-hero">
+  <div class="container" style="max-width:840px;">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/insights">Insights</a> <span>/</span> <span>Server-Side &amp; Stape</span></div>
+    <div class="role-badges" style="margin-bottom:14px;">
+      <span class="role-pill is-highlight">Server-Side &amp; Stape</span>
+      <span class="role-pill">8 Min Read</span>
+      <span class="role-pill">Published 2026-12-04</span>
+      <span class="role-pill">By Ferdous Wahid Fahim</span>
+    </div>
+    <h1>Stape.io Server-Side GTM &amp; Enhanced Conversions Setup Checklist (2026)</h1>
+    <p>A practical, production-tested 10-point checklist for deploying Stape.io Server-Side GTM, Custom Loader, Cookie Keeper, Google Ads Enhanced Conversions, and deduplicated Meta CAPI without double-counting.</p>
+  </div>
+</section>
+
+<section class="results" style="padding-top:36px;">
+  <div class="container" style="max-width:840px;">
+    <article class="post-card niche-article">
+      <figure style="margin:0 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(11,18,33,.10);background:#081121;">
+        <img src="/assets/blog-stape-sgtm-checklist-diagram.webp" alt="Stape.io Server-Side GTM and Enhanced Conversions 2026 Pipeline: First-Party Subdomain, GA4 Transport Stream, SHA-256 + Meta CAPI, and 1:1 Deduplication" width="1200" height="630" fetchpriority="high" style="width:100%;height:auto;display:block;">
+      </figure>
+      <h2>Key Takeaways</h2>
+      <ul class="post-takeaways" style="margin-bottom:28px;">
+          <li>First-Party Subdomain &amp; Custom Loader: Point gtm.yourdomain.com via DNS and enable Cookie Keeper for Safari ITP.</li>
+          <li>Single Web-to-Server Transport: Route one clean GA4 stream via transport_url instead of firing duplicate browser + server tags.</li>
+          <li>72-Hour Post-Launch Verification: Audit Tag Assistant, Stape Logs, Google Ads diagnostics, and Meta Event Match Quality (EMQ).</li>
+      </ul>
+      <div class="am-content" style="font-size:1.05rem;line-height:1.75;">
+        <h2>Direct Answer: The 2026 Stape.io Server-Side GTM Setup Checklist</h2><p>A production-ready <a href="/stape-server-side-tracking" style="color:var(--blue);font-weight:600;">Stape.io server-side GTM setup</a> requires four verified layers: a <b>first-party custom subdomain</b> (<code>gtm.yourdomain.com</code>) with Custom Loader and Cookie Keeper, a single <b>Web GA4 transport stream</b> carrying <code>event_id</code> and <code>transaction_id</code>, <b>SHA-256 Enhanced Conversions + Meta Server CAPI</b> tags inside Server GTM, and end-to-end <b>1:1 deduplication QA</b> across Tag Assistant, GA4 DebugView, and Stape Logs.</p><h2>Phase 1: Infrastructure &amp; First-Party DNS (Items 1–3)</h2><ol><li><b>Provision GTM Server Container &amp; Stape Region:</b> Choose the Stape server region physically closest to your primary ad traffic (US-East, London, Frankfurt, or Sydney) to minimize latency.</li><li><b>Map a First-Party Custom Subdomain:</b> Add the CNAME/A record for <code>gtm.yourdomain.com</code> (or <code>metrics.yourdomain.com</code>) inside Cloudflare or your DNS host so cookies are set first-party.</li><li><b>Enable Stape Custom Loader &amp; Cookie Keeper:</b> Replace the default <code>googletagmanager.com</code> script on your site with Stape's Custom Loader snippet and activate Cookie Keeper to defend against Safari ITP 7-day caps.</li></ol><h2>Phase 2: Web GTM DataLayer &amp; Transport Routing (Items 4–6)</h2><ol start="4"><li><b>Remove Hardcoded &amp; Duplicate Plugins:</b> Strip legacy hardcoded <code>gtag.js</code> snippets, conflicting Shopify/WordPress tracking apps, and duplicate pixel scripts from your theme.</li><li><b>Standardize Event &amp; Transaction IDs:</b> Generate a unique <code>event_id</code> per user action in Web GTM (and pass Shopify/WooCommerce <code>transaction_id</code> on purchases) so both browser and server hits deduplicate cleanly.</li><li><b>Configure <code>server_container_url</code> in Web GA4:</b> Point your Web Google Tag (GA4) to <code>https://gtm.yourdomain.com</code> and enable <i>Include user-provided data</i> from your DataLayer variable.</li></ol><h2>Phase 3: Server GTM Tags &amp; Enrichment (Items 7–8)</h2><ol start="7"><li><b>Configure Server GA4 &amp; Google Ads Conversion Tags:</b> In Server GTM, attach the <b>Conversion Linker</b> (All Pages), GA4 Server tag, and Google Ads Conversion Tracking tag with Enhanced Conversions enabled. Pause redundant Web Google Ads tags to prevent <a href="/insights/why-ga4-and-google-ads-conversion-numbers-never-match" style="color:var(--blue);font-weight:600;">GA4 vs. Google Ads double-counting</a>.</li><li><b>Deploy Meta Server CAPI with Deduplication:</b> Map the exact same <code>event_id</code> plus SHA-256 hashed email, phone, city, state, zip, <code>fbp</code>, and <code>fbc</code> parameters (<a href="/insights/server-side-tracking-stape-io-meta-capi-playbook" style="color:var(--blue);font-weight:600;">see our full Meta CAPI deduplication guide</a>). For eCommerce stores, add Stape's <b>Duplicate Transaction Checker</b> so thank-you page reloads never double-count revenue.</li></ol><h2>Phase 4: Pre-Publish &amp; 72-Hour Live QA (Items 9–10)</h2><ol start="9"><li><b>Run Dual Preview Mode (Web + Server):</b> Trigger a live test lead or test purchase with both Web GTM and Server GTM Preview open. Confirm <code>200 OK</code> responses inside Stape Container Logs and <i>Deduplicated</i> status in Meta Test Events.</li><li><b>72-Hour Diagnostics Verification:</b> After three days of real traffic, confirm Google Ads Enhanced Conversions diagnostics show green coverage and Meta Event Match Quality (EMQ) scores sit in the 8.0–9.3/10 range.</li></ol>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:32px 0;">
+      <h2>Frequently Asked Questions</h2>
+      <div style="margin-bottom:28px;">
+        <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;background:#F8FAFC;">
+          <summary style="font-weight:700;cursor:pointer;color:var(--navy);">Do I need a custom subdomain for Stape.io server-side GTM?</summary>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;">Yes. Using the default .stape.io URL is still treated as third-party by Safari ITP and ad-blockers. Mapping a first-party subdomain on your own domain (such as gtm.yourdomain.com) with Stape Custom Loader and Cookie Keeper is essential for extending cookie lifetime.</p>
+        </details>
+        <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;background:#F8FAFC;">
+          <summary style="font-weight:700;cursor:pointer;color:var(--navy);">Should I pause my Web GTM Google Ads conversion tag after moving to Stape Server GTM?</summary>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;">Yes, if your Server GTM container fires the Google Ads Conversion Tracking tag from the incoming GA4 stream, you must pause the duplicate Web Google Ads conversion tag (or enforce matching transaction_id / event_id deduplication) so conversions are never double-counted.</p>
+        </details>
+        <details style="border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;background:#F8FAFC;">
+          <summary style="font-weight:700;cursor:pointer;color:var(--navy);">How long does a complete Stape.io server-side GTM setup take?</summary>
+          <p style="margin:10px 0 0;color:var(--muted);line-height:1.7;">A full production build—including DNS subdomain provisioning, Web + Server GTM containers, Google Ads Enhanced Conversions, Meta CAPI deduplication, and live QA—typically takes 3 to 5 business days.</p>
+        </details>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:32px 0;">
+      <h2>About the Author</h2>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:24px;"><b>Ferdous Wahid Fahim</b> is a Google Ads Search Certified Specialist (ID: 195327298) and Conversion Tracking Engineer (GA4, Google Tag Manager, Stape.io Server-Side Tracking, Meta CAPI, CallRail, GoHighLevel) who has supported 100+ clients and delivered 50+ projects across the US, UK, Canada, Australia, and New Zealand.</p>
+      <h2>Related Playbooks &amp; Resources</h2>
+      <ul style="line-height:2;padding-left:20px;margin-bottom:28px;">
+          <li><a href="/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm" style="color:var(--blue);font-weight:600;">Google Ads Enhanced Conversions &#x27;Needs Attention&#x27; Fix in GTM (6 Steps) →</a></li>
+          <li><a href="/insights/how-law-firms-stop-wasting-google-ads-clicks-callrail-clio" style="color:var(--blue);font-weight:600;">How Law Firms Stop Wasting $100+ Google Ads Clicks with CallRail &amp; Clio →</a></li>
+          <li><a href="/insights/cut-local-business-google-ads-cpa-by-67-percent" style="color:var(--blue);font-weight:600;">How I Cut a Local Business Google Ads CPA by 67% ($83.88 → $27.87) →</a></li>
+          <li><a href="/insights/why-ga4-and-google-ads-conversion-numbers-never-match" style="color:var(--blue);font-weight:600;">Why Your GA4 &amp; Google Ads Numbers Never Match (And How to Fix Double-Counting) →</a></li>
+          <li><a href="/insights/server-side-tracking-stape-io-meta-capi-playbook" style="color:var(--blue);font-weight:600;">Server-Side Tracking with Stape.io &amp; Meta CAPI: The 2026 Playbook →</a></li>
+          <li><a href="/insights/7-day-high-intent-search-sprint-303-conversions" style="color:var(--blue);font-weight:600;">The 7-Day High-Intent Search Sprint: How We Hit 303 Conversions at 20.42% CVR →</a></li>
+        <li><a href="/google-ads-law-firms" style="color:var(--blue);font-weight:600;">Google Ads &amp; Case-Intake Tracking for Law Firms &amp; Attorneys →</a></li>
+        <li><a href="/google-ads-personal-injury-lawyers" style="color:var(--blue);font-weight:600;">Google Ads &amp; Signed-Case Tracking for Personal Injury Lawyers →</a></li>
+        <li><a href="/google-ads-immigration-family-lawyers" style="color:var(--blue);font-weight:600;">Google Ads for Family, Divorce &amp; Immigration Law Firms →</a></li>
+        <li><a href="/google-ads-home-services" style="color:var(--blue);font-weight:600;">Google Ads &amp; Call Tracking for Home Services (HVAC, Roofing &amp; Contractors) →</a></li>
+        <li><a href="/stape-server-side-tracking" style="color:var(--blue);font-weight:600;">Stape.io Server-Side Tracking, GA4, GTM &amp; Meta CAPI Setup Service →</a></li>
+        <li><a href="/services" style="color:var(--blue);font-weight:600;">Explore All Google Ads &amp; Conversion Tracking Packages →</a></li>
+        <li><a href="/portfolio" style="color:var(--blue);font-weight:600;">View Verified Google Ads &amp; Conversion Tracking Case Studies →</a></li>
+      </ul>
+      <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div>
+          <strong style="display:block;font-size:1.1rem;color:var(--navy);">Want me to implement this playbook in your account?</strong>
+          <span style="color:var(--muted);font-size:.92rem;">Book a free 30-minute Google Ads &amp; GA4/GTM diagnostic audit with Ferdous Wahid Fahim.</span>
+        </div>
+        <a href="/#contact" class="btn btn-primary">Book Free 30-Min Audit →</a>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="footer-exec">
+  <div class="container">
+    <div class="fe-grid">
+      <div class="fe-brand-card">
+        <a href="/" class="brand">
+          <img src="/assets/favicon.svg" alt="Ads by Fahim Logo" class="brand-logo" width="36" height="36">
+          <span class="brand-text">Ads by <em>Fahim</em></span>
+        </a>
+        <p>Google Ads Specialist, GA4/GTM &amp; Stape Server-Side Conversion Tracking Engineer helping high-ticket lead gen and eCommerce businesses cut wasted spend and scale profitably.</p>
+        <div class="fe-markets-head">
+          <span>Active Client Markets</span>
+          <span>5 REGIONS</span>
+        </div>
+        <div class="fe-markets">
+          <span><b>US</b> United States</span>
+          <span><b>UK</b> United Kingdom</span>
+          <span><b>CA</b> Canada</span>
+          <span><b>AU</b> Australia &amp; NZ</span>
+        </div>
+      </div>
+
+      <div class="fe-col">
+        <h3>Navigation</h3>
+        <a href="/">Home</a>
+        <a href="/services">Services &amp; Packages</a>
+        <a href="/portfolio">Verified Case Studies</a>
+        <a href="/insights">Insights &amp; Weekly Blog</a>
+        <a href="/about">About Me &amp; Experience</a>
+        <a href="/assets/Ferdous_Wahid_Fahim_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) ↗</a>
+      </div>
+
+      <div class="fe-col">
+        <h3>Core Expertise</h3>
+        <a href="/google-ads-law-firms">Google Ads for Law Firms</a>
+        <a href="/google-ads-personal-injury-lawyers">Personal Injury Lawyers PPC</a>
+        <a href="/google-ads-home-services">Home Services, HVAC &amp; Roofing</a>
+        <a href="/stape-server-side-tracking">Stape.io Server-Side &amp; CAPI</a>
+        <a href="/services#conversion-tracking">GA4, GTM &amp; CallRail Tracking</a>
+        <a href="/#calculator">Ad Spend Leak Calculator</a>
+      </div>
+
+      <div class="fe-audit-card">
+        <div class="fe-audit-top">
+          <strong>Free 30-Min Audit</strong>
+          <span>🟢 OPEN THIS WEEK</span>
+        </div>
+        <p>Get a live diagnostic walkthrough of your Google Ads search terms, CPA trends, and GTM/GA4 conversion signals.</p>
+        <a href="/#contact" class="fe-audit-btn">
+          <span>Claim Your Free Audit</span>
+          <span>→</span>
+        </a>
+        <div class="fe-contact-mini">
+          <span>WhatsApp: <a href="https://wa.me/8801521724734" target="_blank" rel="noopener">+880 1521-724734</a></span>
+          <span>Email: <a href="mailto:ferdouswahidfahim24@gmail.com">ferdouswahidfahim24@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fe-bottom">
+      <span>© <span id="year"></span> Ferdous Wahid Fahim — Google Ads Certified (ID: 195327298).</span>
+      <div class="fe-bottom-links">
+        <a href="/about#movex-note">Team Projects: MoveX Digital</a>
+        <a href="/llms.txt" target="_blank" rel="noopener">AI / LLM Ready</a>
+        <a href="/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801521724734?text=Hi%20Fahim%2C%20I'd%20like%20to%20discuss%20your%20Google%20Ads%20%26%20Tracking%20services" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1s.7-.8.9-1.1c.2-.3.4-.2.7-.1s1.7.8 2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+  <span>Quick Audit Chat</span>
+</a>
+<script src="/js/main.js"></script>
+</body>
+</html>
