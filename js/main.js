@@ -1544,20 +1544,27 @@
     searchInput.addEventListener("input", renderPosts);
   }
 
-  /* Load from localStorage first (if edited in Admin CMS), otherwise fetch data/posts.json */
-  var local = getLocalPosts();
-  if (local && Array.isArray(local) && local.length > 0) {
-    allPosts = local;
-    renderPosts();
-  } else {
-    fetch("data/posts.json")
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        allPosts = data;
+  /* Always fetch authoritative data/posts.json first, then prepend any unpublished Admin CMS drafts */
+  fetch("/data/posts.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var remote = Array.isArray(data) ? data : [];
+      var remoteSlugs = {};
+      remote.forEach(function (p) { if (p && p.slug) remoteSlugs[p.slug] = true; });
+      var local = getLocalPosts();
+      var extraDrafts = (local && Array.isArray(local))
+        ? local.filter(function (p) { return p && p.slug && !remoteSlugs[p.slug]; })
+        : [];
+      allPosts = extraDrafts.concat(remote);
+      renderPosts();
+    })
+    .catch(function () {
+      var local = getLocalPosts();
+      if (local && Array.isArray(local) && local.length > 0) {
+        allPosts = local;
         renderPosts();
-      })
-      .catch(function () {});
-  }
+      }
+    });
 })();
 
 
