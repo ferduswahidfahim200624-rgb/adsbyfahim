@@ -1,5 +1,67 @@
 [
   {
+    "id": "post-9",
+    "slug": "shopify-customer-events-google-ads-tracking-fix",
+    "title": "Shopify Customer Events Google Ads Tracking Not Working? 5-Step Fix",
+    "category": "Conversion Tracking",
+    "readTime": "8 Min Read",
+    "publishedAt": "2026-12-09",
+    "coverImage": "/assets/blog-shopify-customer-events-fix-cover.webp",
+    "coverAlt": "Shopify Customer Events Google Ads Tracking 5-Step Fix (2026): Custom Web Pixel, Duplicate App Cleanup, and SHA-256 + Stape sGTM",
+    "excerpt": "Shopify's checkout.liquid deprecation broke thousands of legacy GTM purchase tags. Follow this 5-step Shopify Customer Events Custom Web Pixel fix to restore 100% accurate Google Ads revenue and Order ID deduplication.",
+    "takeaways": [
+      "Subscribe to checkout_completed: Use Shopify Customer Events Custom Web Pixel instead of legacy Additional Scripts.",
+      "Eliminate App Conflicts: Pause duplicate Google & YouTube app conversion tags when GTM / Stape sGTM is Primary.",
+      "Pass Dynamic Order ID & SHA-256 Data: Send transaction_id, value, currency, and hashed email to protect Target ROAS."
+    ],
+    "faqs": [
+      {
+        "q": "Why did my Shopify Google Ads conversion tracking stop working after Checkout Extensibility?",
+        "a": "Shopify deprecated checkout.liquid and Order Status Page Additional Scripts, moving checkout tracking into a sandboxed Customer Events Web Pixel API. Legacy GTM snippets placed in theme.liquid or Additional Scripts no longer fire on thank-you pages, causing missing purchase conversions and $0 revenue."
+      },
+      {
+        "q": "Should I use the Shopify Google & YouTube app or Google Tag Manager with Customer Events?",
+        "a": "Never run both as Primary conversions at the same time—that causes 2x double-counting. For scaling stores running Google Ads, GA4, and Meta CAPI together, a clean Shopify Customer Events Custom Web Pixel routed into Web GTM + Stape.io server-side GTM gives full control over transaction_id deduplication and Enhanced Conversions."
+      },
+      {
+        "q": "How do I stop duplicate Shopify purchases in Google Ads?",
+        "a": "Always pass Shopify's unique event.data.checkout.order.id as transaction_id in your purchase payload, keep only one Primary conversion source in Google Ads, and enable Stape's Duplicate Transaction Checker if you run a server-side GTM container."
+      }
+    ],
+    "content": "<h3>Direct Answer: How to Fix Shopify Customer Events Google Ads Conversion Tracking</h3><p>When Shopify Google Ads conversion tracking stops recording purchases after migrating to Checkout Extensibility, the fix is to replace legacy <code>Additional Scripts</code> with a <b>Shopify Customer Events Custom Web Pixel</b> subscribed to <code>checkout_completed</code>, push dynamic <code>transaction_id</code>, <code>value</code>, <code>currency</code>, and <code>user_data</code> (email/phone) into your GTM or <a href=\"/stape-server-side-tracking\" style=\"color:var(--blue);font-weight:600;\">Stape.io server-side GTM</a> container, and pause duplicate conversion actions from the native Google &amp; YouTube channel app.</p><h3>Why Legacy Shopify GTM Setups Broke in 2025–2026</h3><p>For years, Shopify store owners pasted a Google Tag Manager snippet into <i>Settings &gt; Checkout &gt; Additional Scripts</i>. With Shopify Checkout Extensibility, those scripts are blocked inside a strict iframe sandbox. As a result, store owners see three painful symptoms inside Google Ads:</p><ul><li><b>Zero or Missing Purchase Conversions:</b> Google Ads reports clicks and ad spend, while purchase conversions drop to zero overnight.</li><li><b>$0 Revenue / Missing Order IDs:</b> A purchase event fires without dynamic value or <code>transaction_id</code>, breaking Target ROAS bidding.</li><li><b>2× Inflated Conversions:</b> Both the Shopify Google &amp; YouTube app and an old GTM tag stay marked as Primary (<a href=\"/insights/why-ga4-and-google-ads-conversion-numbers-never-match\" style=\"color:var(--blue);font-weight:600;\">see how double-counting ruins Smart Bidding</a>).</li></ul><h3>Step 1: Create a Custom Web Pixel in Shopify Customer Events</h3><p>Navigate to <b>Shopify Admin &gt; Settings &gt; Customer events &gt; Add custom pixel</b>. Name it clearly (e.g., <code>GTM + Server-Side Purchase Pixel</code>) and configure Customer Privacy settings to respect your store's Consent Mode v2 banner.</p><h3>Step 2: Subscribe to Standard Checkout Funnel Events</h3><p>Inside your Custom Pixel code, load your GTM container (or Stape Custom Loader endpoint) and subscribe to <code>product_viewed</code>, <code>product_added_to_cart</code>, <code>checkout_started</code>, and <code>checkout_completed</code>. On <code>checkout_completed</code>, extract <code>event.data.checkout.order.id</code>, <code>totalPrice.amount</code>, <code>currencyCode</code>, and line items into a clean <code>dataLayer.push</code> payload.</p><h3>Step 3: Map SHA-256 User-Provided Data for Enhanced Conversions</h3><p>Pass <code>checkout.email</code>, <code>checkout.phone</code>, and billing address fields (city, province, zip, country) from the Customer Events object into your GTM <b>User-Provided Data</b> variable. This prevents the common <a href=\"/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm\" style=\"color:var(--blue);font-weight:600;\">Enhanced Conversions 'Needs Attention' warning</a> and recovers cross-device iOS/Safari buyers.</p><h3>Step 4: Remove Duplicate Native App Conversion Conflicts</h3><p>Open Google Ads &gt; <i>Goals &gt; Conversions &gt; Summary</i>. If you see both a native Shopify app purchase action and your new GTM/Stape purchase action set to <b>Primary</b>, switch the redundant one to <b>Secondary (Observe Only)</b> so Target ROAS never bids on inflated revenue.</p><h3>Step 5: Verify With a Live Test Order &amp; Server Logs</h3><p>Because Shopify's sandboxed pixel runs in a web worker, standard Chrome extensions sometimes miss it—verify using Chrome DevTools Network tab (filtering for <code>googleadservices</code> or your first-party <code>gtm.yourdomain.com</code> endpoint), <b>GA4 DebugView</b>, and your <a href=\"/insights/stape-server-side-gtm-enhanced-conversions-checklist\" style=\"color:var(--blue);font-weight:600;\">Stape.io Server Container Logs</a> to confirm 1:1 order matching.</p>"
+  },
+  {
+    "id": "post-8",
+    "slug": "callrail-dni-google-ads-setup-law-firms-contractors",
+    "title": "CallRail DNI + Google Ads Setup for Law Firms & Contractors",
+    "category": "Call Tracking & PPC",
+    "readTime": "8 Min Read",
+    "publishedAt": "2026-12-09",
+    "coverImage": "/assets/blog-callrail-dni-google-ads-cover.webp",
+    "coverAlt": "CallRail Dynamic Number Insertion (DNI) and Google Ads Setup for Law Firms and Home Service Contractors: Website Pool, 60-90 Sec Filter, and Clio/GoHighLevel Sync",
+    "excerpt": "Over 70% of law firm and home service leads happen by phone. Learn how to configure CallRail Dynamic Number Insertion (DNI), 60–90 second call filters, and Clio/GoHighLevel offline GCLID sync without polluting Smart Bidding.",
+    "takeaways": [
+      "Right-Sized Website Pool: Provision at least 4 local tracking numbers per pool so every concurrent Google Ads click gets a unique GCLID.",
+      "60–90 Second Minimum Call Rule: Block 15-second misdials, solicitors, and existing client status checks from firing as Primary conversions.",
+      "Closed-Loop CRM Sync: Connect CallRail to Clio Grow, Filevine, or GoHighLevel so Google Smart Bidding optimizes for signed retainers and booked jobs."
+    ],
+    "faqs": [
+      {
+        "q": "How many tracking numbers do I need in a CallRail Website Pool for Google Ads?",
+        "a": "CallRail requires a minimum of 4 tracking numbers in a Website Pool (or roughly 1 number for every 4 peak concurrent website visitors). Using fewer numbers causes GCLID session collisions and misattributes phone calls to the wrong keywords."
+      },
+      {
+        "q": "What minimum call duration should law firms and contractors set in CallRail for Google Ads?",
+        "a": "For home service contractors (HVAC, roofing, plumbing), a 60-second first-time caller threshold filters out most wrong numbers and robocalls. For high-CPC law firms ($50–$250/click), use a 90-second threshold—or better yet, trigger the conversion only when intake staff tag the call as a Qualified Lead."
+      },
+      {
+        "q": "Will CallRail Dynamic Number Insertion hurt my local SEO or NAP consistency?",
+        "a": "No. CallRail DNI uses JavaScript to swap the displayed phone number in the visitor's browser while leaving your real primary business phone number intact in the raw HTML source code and JSON-LD schema—so Googlebot always sees your canonical NAP."
+      }
+    ],
+    "content": "<h3>Direct Answer: How to Set Up CallRail DNI With Google Ads Correctly</h3><p>To track phone calls accurately for <a href=\"/google-ads-law-firms\" style=\"color:var(--blue);font-weight:600;\">law firms</a> and <a href=\"/google-ads-home-services\" style=\"color:var(--blue);font-weight:600;\">home service contractors</a>, create a <b>CallRail Website Pool</b> (minimum 4 local numbers), deploy the CallRail swap script via Google Tag Manager on All Pages, enable Google Ads Auto-Tagging (<code>gclid</code>), and restrict the CallRail-to-Google Ads conversion integration to <b>first-time callers lasting at least 60–90 seconds</b> (or tagged Qualified) while syncing call records into <b>Clio Grow, Filevine, or GoHighLevel</b>.</p><h3>Why Phone Call Tracking Makes or Breaks High-CPC Lead Gen</h3><p>In my verified US Home Services campaign ($67.7K managed spend), <b>203 out of 282 tracked conversions in 30 days (72%) were phone calls</b>—and across legal practices like Canadian Family Law ($3.56K+ managed search spend), prospective clients overwhelmingly pick up the phone instead of filling out long forms. Without Dynamic Number Insertion (DNI), Google Ads stays blind to 70%+ of your best leads.</p><h3>Step 1: Provision a CallRail Website Pool (Not a Single Static Number)</h3><p>A common agency mistake is putting one static tracking number on the website. A single static number tells you <i>a call happened</i>, but it cannot capture the individual visitor's <b>GCLID, keyword, ad group, or landing page</b>. Always create a <b>Website Pool</b> set to track <i>All Visitors</i> (or <i>Google Ads Visitors</i>) with at least <b>4 local area-code numbers</b> matching your market.</p><h3>Step 2: Install the CallRail Swap Script via GTM &amp; Verify Auto-Tagging</h3><p>Install the CallRail JavaScript snippet inside Google Tag Manager firing on <b>All Pages</b>, and verify that <b>Auto-Tagging</b> is enabled under <i>Google Ads &gt; Admin &gt; Account Settings</i>. Test by appending <code>?gclid=test123</code> to your website URL in an incognito window and confirming your header and footer phone numbers swap immediately without breaking clickable <code>tel:</code> links.</p><h3>Step 3: Filter Out Spam &amp; 15-Second Calls Before They Hit Smart Bidding</h3><p>Never send every raw phone call to Google Ads as a Primary conversion. Inside <b>CallRail &gt; Integrations &gt; Google Ads</b>:</p><ul><li>Filter to <b>First-Time Callers Only</b> (prevents existing clients calling for case updates or appointment reminders from inflating lead counts).</li><li>Set a minimum duration rule: <b>60 seconds for HVAC/Roofing/Plumbing</b> and <b>90 seconds for Personal Injury, Family, and Immigration Law Firms</b>.</li><li>For high-CPC legal accounts (<a href=\"/google-ads-personal-injury-lawyers\" style=\"color:var(--blue);font-weight:600;\">$80–$250/click Personal Injury</a>), pair CallRail Conversation Intelligence or manual intake tags so only <i>Qualified Intakes</i> fire as Primary conversions.</li></ul><h3>Step 4: Close the Loop With Clio Grow, Filevine, or GoHighLevel</h3><p>Connect CallRail directly to your intake CRM—<b>Clio Grow, Lawmatics, Filevine, or GoHighLevel</b>—so every recorded call creates a lead card carrying the exact Google Ads campaign and keyword. When a homeowner books a $12K roof replacement or a plaintiff signs a retainer, upload that offline conversion back to Google Ads (<a href=\"/insights/how-law-firms-stop-wasting-google-ads-clicks-callrail-clio\" style=\"color:var(--blue);font-weight:600;\">full CallRail + Clio signed-retainer pipeline</a>).</p>"
+  },
+  {
     "id": "post-7",
     "slug": "fix-google-ads-enhanced-conversions-needs-attention-gtm",
     "title": "Google Ads Enhanced Conversions 'Needs Attention' Fix in GTM (6 Steps)",
