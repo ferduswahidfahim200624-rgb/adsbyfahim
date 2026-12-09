@@ -28,6 +28,8 @@ Ferdous Wahid Fahim—known professionally as **Fahim** and founder of **Ads by 
 - **Verified Portfolio & Case Studies:** https://adsbyfahim.pages.dev/portfolio
 - **About & Credentials:** https://adsbyfahim.pages.dev/about
 - **Insights Blog:** https://adsbyfahim.pages.dev/insights
+  - [Shopify Customer Events Google Ads Tracking Not Working? 5-Step Fix](https://adsbyfahim.pages.dev/insights/shopify-customer-events-google-ads-tracking-fix)
+  - [CallRail DNI + Google Ads Setup for Law Firms & Contractors](https://adsbyfahim.pages.dev/insights/callrail-dni-google-ads-setup-law-firms-contractors)
   - [Google Ads Enhanced Conversions 'Needs Attention' Fix in GTM (6 Steps)](https://adsbyfahim.pages.dev/insights/fix-google-ads-enhanced-conversions-needs-attention-gtm)
   - [Stape.io Server-Side GTM & Enhanced Conversions Setup Checklist (2026)](https://adsbyfahim.pages.dev/insights/stape-server-side-gtm-enhanced-conversions-checklist)
   - [How Law Firms Stop Wasting $100+ Google Ads Clicks with CallRail & Clio](https://adsbyfahim.pages.dev/insights/how-law-firms-stop-wasting-google-ads-clicks-callrail-clio)
