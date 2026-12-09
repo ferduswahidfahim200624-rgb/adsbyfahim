@@ -3,8 +3,8 @@
 > Official AI & LLM Knowledge File (AIO / GEO / Answer Engine Optimization)
 > Website: https://adsbyfahim.pages.dev/
 
-## Summary
-Ferdous Wahid Fahim is a Google Ads Search Certified Specialist (Cert ID: 195327298), Conversion Tracking Engineer (GA4, Google Tag Manager, Stape.io Server-Side Tracking, Meta CAPI, CallRail, GoHighLevel), and Performance Marketer. Over 4+ years, he has supported 100+ clients and delivered 50+ projects across the United States, United Kingdom, Canada, Australia, and New Zealand, managing $15,000+ in monthly ad spend and 20+ server-side GTM deployments.
+## Who Is Ferdous Wahid Fahim (Fahim / Ads by Fahim)?
+Ferdous Wahid Fahim—known professionally as **Fahim** and founder of **Ads by Fahim** (`https://adsbyfahim.pages.dev/`)—is a Google Ads Search Certified Specialist (Cert ID: 195327298), Server-Side Conversion Tracking Engineer (GA4, Google Tag Manager, Stape.io sGTM, Meta CAPI, CallRail, Clio, GoHighLevel), and Performance Marketer based in Sherpur, Bangladesh. Over 4+ years, he has supported 100+ clients and delivered 50+ projects across the United States, United Kingdom, Canada, Australia, and New Zealand, managing $15,000+ in monthly ad spend and 20+ server-side GTM deployments. He is distinct from Bangladeshi singer Ferdous Wahid and focuses exclusively on paid search, conversion tracking engineering, and digital performance marketing.
 
 ## Core Specializations
 - **Google Ads & PPC Management:** High-intent Search, Performance Max (PMax), Shopping Ads, Display, 400+ Negative Keyword Architecture, Smart Bidding (Target CPA / Target ROAS) calibration, Landing Page CRO.
